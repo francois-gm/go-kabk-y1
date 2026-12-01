@@ -42,7 +42,9 @@ Add this in your file:
     ],
     "web_accessible_resources": [
         {
-            "matches": ["<all_urls>"],
+            "matches": [
+                "<all_urls>"
+            ],
             "resources": ["resources/*", "style.css"]
         }
     ]
