@@ -4,17 +4,17 @@
     "description": "My extension description (text exercice)",
     "version": "1.0",
     "icons": {
-      "16": "images/icon/icon.png",
-      "32": "images/icon/icon.png",
-      "48": "images/icon/icon.png",
-      "128": "images/icon/icon.png"
+      "16": "icons/icon.png",
+      "32": "icons/icon.png",
+      "48": "icons/icon.png",
+      "128": "icons/icon.png"
     },
     "action": {
         "default_icon": {
-            "16": "images/icon/icon.png",
-            "32": "images/icon/icon.png",
-            "48": "images/icon/icon.png",
-            "128": "images/icon/icon.png"
+            "16": "icons/icon.png",
+            "32": "icons/icon.png",
+            "48": "icons/icon.png",
+            "128": "icons/icon.png"
         }
     },
     "content_scripts": [
@@ -23,7 +23,16 @@
                 "<all_urls>"
             ],
             "js": ["script.js"],
-            "css" : ["style.css"]
+            "css" : ["style.css"],
+            "run_at": "document_start"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "resources": ["resources/*", "style.css"]
         }
     ]
 }

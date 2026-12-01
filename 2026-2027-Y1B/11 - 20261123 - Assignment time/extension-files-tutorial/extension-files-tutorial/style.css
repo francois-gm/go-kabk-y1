@@ -1,0 +1,32 @@
+/* my styles */
+
+/* example 1) add a custom font */
+
+@font-face {
+    font-family: "Little Kids Handwriting";
+    src: url("resources/littlekids-handwriting.woff2") format("woff2");
+}
+
+body, * {
+    font-family: "Little Kids Handwriting", sans-serif!important;
+}
+
+/* example 2) replace all images with one image */
+
+img{
+    content: url("resources/mud.jpg");
+}
+
+/* example 3) add an image (see also extra JS in the script.js) */
+
+.my-image{
+    position: fixed;
+    display: block;
+    width:25vw;
+    height:25vw;
+    top:0;
+    right:0;
+    z-index:999999;
+    object-fit: cover;
+    content: unset;
+}
