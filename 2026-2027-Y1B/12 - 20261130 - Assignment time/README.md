@@ -13,10 +13,10 @@ See instructions below (to add to your presentation page) for installation:
 
 **Load an unpacked extension**
 
-1) Click on **Window**, and **Extensions**.
+1) In Google Chrome, click on **Window**, and **Extensions**.
 2) Activate the **developer mode** (toggle switch on the top right of the window)
 3) Click on the **Load unpacked** button
-4) Locate and select the folder of the extension (`my-extension-project`).
+4) Locate and select the folder of the extension (`my-extension-folder-name`).
 
 ## *Web intervention* assignment time, sign-up sheet
 
