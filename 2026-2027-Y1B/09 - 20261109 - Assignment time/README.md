@@ -39,6 +39,12 @@ Add this in your file:
             "js": ["script.js"],
             "css" : ["style.css"]
         }
+    ],
+    "web_accessible_resources": [
+        {
+            "matches": ["<all_urls>"],
+            "resources": ["resources/*", "style.css"]
+        }
     ]
 }
 ```
@@ -76,14 +82,15 @@ If you are using files in your project (webfonts, images), they need to be preco
     ...
 ```
 
-In this template, you can add files under the `resources` folder and then you will be able to use these:
+In this template, all files under the `resources` are accessible for your extension, you can use them in the following ways:
 
-Either within your CSS, by using the value `background-image: url(resources/image/my-image.jpg);`, as an example;
-Or with javascript, using `chrome.runtime.getURL`, like in the line `img.src = chrome.runtime.getURL('resources/image/cat-on-couch.jpg');`, as an example.
+- Either within your CSS, by using the value `background-image: url(resources/image/my-image.jpg);`, as an example;
+- Or with javascript, using `chrome.runtime.getURL`, like in the line `img.src = chrome.runtime.getURL('resources/image/cat-on-couch.jpg');`, as an example.
 
 3) Create a new file named `scripts.js`, located in the root of your `my-extension-project` folder.
 4) Create a new file named `style.css`, located in the root of your `my-extension-project` folder.
-5) Create a `images` folder in the root of your `my-extension-project` folder. Create an `icon` folder inside this new `images` folder. Inside that `icon` folder, drop a file called `icon.png`.
+5) Create a `resources` folder in the root of your `my-extension-project` folder. Create an `icon` folder inside this new `resources` folder. Inside that `icon` folder, drop a file called `icon.png`.
+6) Inside the `resources` folder, create an `audio folder`, a `data` folder (for .txt or .json databases), a `font` folder, an `image` folder, a `video` folder…
 
 ## Extension structure, a primer
 
