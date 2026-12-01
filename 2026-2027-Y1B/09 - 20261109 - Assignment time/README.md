@@ -91,10 +91,45 @@ In this template, all files under the `resources` are accessible for your extens
 - Either within your CSS, by using the value `background-image: url(resources/image/my-image.jpg);`, as an example;
 - Or with javascript, using `chrome.runtime.getURL`, like in the line `img.src = chrome.runtime.getURL('resources/image/cat-on-couch.jpg');`, as an example.
 
-3) Create a new file named `scripts.js`, located in the root of your `my-extension-project` folder.
-4) Create a new file named `style.css`, located in the root of your `my-extension-project` folder.
-5) Create a `resources` folder in the root of your `my-extension-project` folder. Create an `icons` folder. Inside that `icons` folder, drop a file called `icon.png`.
-6) Inside the `resources` folder, you can add your images, videos, sounds, or other type of files you'd like to load inside your project.
+3) Create a new file named `script.js`, located in the root of your `my-extension-project` folder.
+
+4) In the `script.js` file, paste this:
+
+```
+// push the styles inside style.css with javascript using chrome runtime
+// this force loads all files (like images) linked inside your style.css
+
+const stylesheet = document.createElement('link');
+
+stylesheet.rel = 'stylesheet';
+stylesheet.href = chrome.runtime.getURL('style.css');
+
+(document.head || document.documentElement).appendChild(stylesheet);
+
+// end js style push
+
+
+
+// wait for the page HTML to be parsed (scripts inside this function)
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    // my scripts
+
+
+
+
+
+
+});
+```
+
+- This code will force the loading of the `style.css` file via JavaScript as well, making sure the files (images, fonts) you link inside your style.css file load within your extension.
+- You JavaScript code will be located after the `// my scripts` comment, inside the `DOMContentLoaded` event listener.
+
+5) Create a new file named `style.css`, located in the root of your `my-extension-project` folder.
+6) Create a `resources` folder in the root of your `my-extension-project` folder. Create an `icons` folder. Inside that `icons` folder, drop a file called `icon.png`.
+7) Inside the `resources` folder, you can add your images, videos, sounds, or other type of files you'd like to load inside your project.
 
 ## Extension structure, a primer
 
