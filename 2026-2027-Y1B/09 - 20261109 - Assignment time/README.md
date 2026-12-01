@@ -18,17 +18,17 @@ Add this in your file:
     "description": "My extension description",
     "version": "1.0",
     "icons": {
-      "16": "images/icon/icon.png",
-      "32": "images/icon/icon.png",
-      "48": "images/icon/icon.png",
-      "128": "images/icon/icon.png"
+      "16": "resources/icon/icon.png",
+      "32": "resources/icon/icon.png",
+      "48": "resources/icon/icon.png",
+      "128": "resources/icon/icon.png"
     },
     "action": {
         "default_icon": {
-            "16": "images/icon/icon.png",
-            "32": "images/icon/icon.png",
-            "48": "images/icon/icon.png",
-            "128": "images/icon/icon.png"
+            "16": "resources/icon/icon.png",
+            "32": "resources/icon/icon.png",
+            "48": "resources/icon/icon.png",
+            "128": "resources/icon/icon.png"
         }
     },
     "content_scripts": [
@@ -68,12 +68,18 @@ If you are using files in your project (webfonts, images), they need to be preco
 ```
     ...
     "web_accessible_resources": [
-        "images/my-image.png",
-        "images/my-image-2.png",
-        "fonts/my-font.woff2",
+        {
+            "matches": ["<all_urls>"],
+            "resources": ["resources/*", "style.css"]
+        }
     ]
     ...
 ```
+
+In this template, you can add files under the `resources` folder and then you will be able to use these:
+
+Either within your CSS, by using the value `background-image: url(resources/image/my-image.jpg);`, as an example;
+Or with javascript, using `chrome.runtime.getURL`, like in the line `img.src = chrome.runtime.getURL('resources/image/cat-on-couch.jpg');`, as an example.
 
 3) Create a new file named `scripts.js`, located in the root of your `my-extension-project` folder.
 4) Create a new file named `style.css`, located in the root of your `my-extension-project` folder.
