@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
-    "name": "My extension project (exercice 1)",
-    "description": "My extension description (exercice 1)",
+    "name": "My extension project (file exercice)",
+    "description": "My extension description (file exercice)",
     "version": "1.0",
     "icons": {
       "16": "icons/icon.png",
