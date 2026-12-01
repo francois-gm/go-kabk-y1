@@ -18,17 +18,17 @@ Add this in your file:
     "description": "My extension description",
     "version": "1.0",
     "icons": {
-      "16": "resources/icon/icon.png",
-      "32": "resources/icon/icon.png",
-      "48": "resources/icon/icon.png",
-      "128": "resources/icon/icon.png"
+      "16": "icons/icon.png",
+      "32": "icons/icon.png",
+      "48": "icons/icon.png",
+      "128": "icons/icon.png"
     },
     "action": {
         "default_icon": {
-            "16": "resources/icon/icon.png",
-            "32": "resources/icon/icon.png",
-            "48": "resources/icon/icon.png",
-            "128": "resources/icon/icon.png"
+            "16": "icons/icon.png",
+            "32": "icons/icon.png",
+            "48": "icons/icon.png",
+            "128": "icons/icon.png"
         }
     },
     "content_scripts": [
@@ -77,7 +77,9 @@ If you are using files in your project (webfonts, images), they need to be preco
     ...
     "web_accessible_resources": [
         {
-            "matches": ["<all_urls>"],
+            "matches": [
+                "<all_urls>"
+            ],
             "resources": ["resources/*", "style.css"]
         }
     ]
@@ -91,18 +93,21 @@ In this template, all files under the `resources` are accessible for your extens
 
 3) Create a new file named `scripts.js`, located in the root of your `my-extension-project` folder.
 4) Create a new file named `style.css`, located in the root of your `my-extension-project` folder.
-5) Create a `resources` folder in the root of your `my-extension-project` folder. Create an `icon` folder inside this new `resources` folder. Inside that `icon` folder, drop a file called `icon.png`.
-6) Inside the `resources` folder, create an `audio folder`, a `data` folder (for .txt or .json databases), a `font` folder, an `image` folder, a `video` folder…
+5) Create a `resources` folder in the root of your `my-extension-project` folder. Create an `icons` folder. Inside that `icons` folder, drop a file called `icon.png`.
+6) Inside the `resources` folder, you can add your images, videos, sounds, or other type of files you'd like to load inside your project.
 
 ## Extension structure, a primer
 
-Previously, we created a manifest.json file as well as other files that we refered to in our manifest. An extension might use several ressource files, which should be located within your extension folder and can be categorized as such:
+Previously, we created a manifest.json file as well as other files that we refered to in our manifest. An extension might use several components, which should be located within your extension folder and can be:
 
 - **Background scripts**: Scripts that respond to browser events.
 - **Icons**: for the extension and any buttons it might define.
 - **Sidebars, popups, and options pages**: HTML documents that provide content for various user interface components.
 - **Content scripts**: JavaScript included with your extension, that you will inject into web pages.
 - **Web-accessible resources**: make packaged content accessible to web pages and content scripts.
+
+
+For this assignment, we will mainly work with content scripts and web accessible ressources.
 
 <img src="webextension-anatomy.png" alt="Folder structure of an extension" width="450" height="auto">
 
