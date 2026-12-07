@@ -6,7 +6,7 @@
 
 1) Create an account on [Netlify](https://app.netlify.com).
 2) `Site` -> `Deploy manually` (`browse to upload`).
-3) When browsing, select your *project* folder (`my-project-template`, as an example), by this I mean the **root** folder of the (presentation) webpage of your web extension, that contains your `index.html`, your `assets` and your `content` folders.
+3) When browsing, select the **root** folder of the presentation webpage of your web extension, that contains your `index.html`, your `assets` and your `content` folders.
 4) There it is!
 
 Add your url to the list (you can change the URL to a name you want to keep for later)
